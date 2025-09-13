@@ -1,0 +1,184 @@
+/* WorldClass_Website_Showcase.jsx Single-file React component (default export) for a world-class animated landing page.
+
+How to use:
+
+1. Create a new React app (Vite recommended): npm create vite@latest my-site -- --template react cd my-site
+
+
+2. Install dependencies: npm install framer-motion react-player react-confetti
+
+
+3. Setup TailwindCSS (follow Tailwind docs). Quick setup for Vite: npm install -D tailwindcss postcss autoprefixer npx tailwindcss init -p // add Tailwind directives to src/index.css: @tailwind base; @tailwind components; @tailwind utilities; // configure content paths in tailwind.config.cjs
+
+
+4. Replace src/App.jsx with this file's content and add the provided fonts link to index.html head:
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:opsz,wght@6..72,600;6..72,700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+5. Run dev server: npm run dev
+
+
+
+Notes:
+
+All animations use Framer Motion. Replace image/video URLs with your assets.
+
+The "SURPRISE" message appears with an advanced layered transition and confetti.
+
+Tweak Tailwind classes to tune spacing, fonts and colors. */
+
+
+import React, { useState, useEffect } from 'react' import { motion, AnimatePresence } from 'framer-motion' import ReactPlayer from 'react-player' import Confetti from 'react-confetti'
+
+export default function WorldClassShowcase() { const [showSurprise, setShowSurprise] = useState(false) const [mounted, setMounted] = useState(false)
+
+useEffect(() => { // small staggered entrance const t = setTimeout(() => setMounted(true), 300) // auto-show surprise after 6s (you can remove if you prefer a button) const s = setTimeout(() => setShowSurprise(true), 6000) return () => { clearTimeout(t); clearTimeout(s) } }, [])
+
+// fancy motion variants const heroVariants = { hidden: { opacity: 0, y: 30, scale: 0.98 }, enter: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } }, exit: { opacity: 0, y: -10 } }
+
+const cardHover = { scale: 1.03, rotate: 0.5, transition: { duration: 0.35 } }
+
+return ( <div className="min-h-screen bg-gradient-to-br from-[#0f172a] via-[#071133] to-[#08101a] text-white font-inter overflow-hidden"> {/* Decorative floating gradients */} <div aria-hidden className="pointer-events-none absolute inset-0 -z-10"> <motion.div initial={{ opacity: 0 }} animate={{ opacity: 0.15 }} transition={{ duration: 2 }} className="absolute -left-56 -top-40 w-[60rem] h-[60rem] rounded-full bg-gradient-to-r from-purple-600 via-pink-500 to-yellow-400 blur-3xl mix-blend-screen" /> <motion.div initial={{ opacity: 0 }} animate={{ opacity: 0.08 }} transition={{ duration: 2, delay: 0.5 }} className="absolute -right-56 -bottom-40 w-[56rem] h-[56rem] rounded-full bg-gradient-to-r from-cyan-400 via-emerald-400 to-indigo-600 blur-2xl mix-blend-screen" /> </div>
+
+<main className="relative z-10 container mx-auto px-6 py-16">
+    <motion.header initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.6 } }} className="flex items-center justify-between">
+      <div className="flex items-center gap-3">
+        <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-white/90 to-white/40 shadow-lg flex items-center justify-center text-black font-bold">WD</div>
+        <div>
+          <h1 className="font-playfair text-2xl leading-none">World Development Studio</h1>
+          <p className="text-xs opacity-70">Design • Web • Magic</p>
+        </div>
+      </div>
+
+      <nav className="flex gap-6 items-center text-sm opacity-90">
+        <a className="hover:underline cursor-pointer">Services</a>
+        <a className="hover:underline cursor-pointer">Portfolio</a>
+        <a className="hover:underline cursor-pointer">Contact</a>
+        <button onClick={() => setShowSurprise(true)} className="ml-4 px-4 py-2 rounded-xl bg-white text-black font-semibold shadow-md hover:scale-105 transition-transform">Surprise her</button>
+      </nav>
+    </motion.header>
+
+    <section className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <motion.div variants={heroVariants} initial="hidden" animate={mounted ? 'enter' : 'hidden'} className="space-y-6">
+        <motion.h2 layoutId="headline" className="text-5xl md:text-6xl font-extrabold leading-tight tracking-tight font-playfair">
+          Make her not believe her eyes
+        </motion.h2>
+        <p className="text-lg opacity-80 max-w-xl">A two-year bond of memories deserves a website that feels like a celebration — layered motion, cinematic media, and a surprise that unfolds like a showpiece.</p>
+
+        <div className="flex gap-3 mt-4">
+          <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-500 rounded-full shadow-xl font-semibold">Start the Journey</motion.button>
+          <motion.a whileHover={{ scale: 1.02 }} className="px-6 py-3 border border-white/20 rounded-full shadow-sm font-medium cursor-pointer">See Portfolio</motion.a>
+        </div>
+
+        <div className="mt-6 grid grid-cols-3 gap-3">
+          {/* small preview cards with parallax tilt using motion */}
+          {[1,2,3].map((i)=> (
+            <motion.div key={i} whileHover={cardHover} className="rounded-2xl bg-white/6 backdrop-blur p-4">
+              <div className="h-24 rounded-md bg-[url('https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=1')] bg-cover bg-center shadow-inner" />
+            </motion.div>
+          ))}
+        </div>
+      </motion.div>
+
+      <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1, transition: { delay: 0.5 } }} className="relative rounded-3xl overflow-hidden shadow-2xl border border-white/6">
+        <div className="absolute inset-0 grid grid-cols-2 gap-0">
+          <div className="p-6 flex items-center justify-center">
+            <div className="w-full">
+              <div className="aspect-w-16 aspect-h-9 rounded-xl overflow-hidden shadow-lg">
+                <ReactPlayer url={'https://player.vimeo.com/external/371766575.sd.mp4?s=5c7f3a...'} width="100%" height="100%" playing={false} controls={true} />
+              </div>
+              <div className="mt-4 text-sm opacity-85">A cinematic showcase — drop-in any mp4 or YouTube/Vimeo link.</div>
+            </div>
+          </div>
+
+          <div className="p-6 flex items-center justify-center">
+            <div className="w-full space-y-3">
+              <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3" alt="celebration" className="rounded-xl shadow-lg w-full object-cover h-48"/>
+              <div className="text-xs opacity-80">Memories, photos, and mood — layered with subtle 3D shadows and parallax.</div>
+            </div>
+          </div>
+        </div>
+
+        {/* floating CTA */}
+        <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1, transition: { delay: 0.9 } }} className="absolute -bottom-6 left-1/2 transform -translate-x-1/2">
+          <div className="bg-white/10 backdrop-blur rounded-full px-6 py-3 shadow-2xl border border-white/10">Play the film ✦</div>
+        </motion.div>
+      </motion.div>
+    </section>
+
+    <section className="mt-16">
+      <motion.h3 initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0, transition: { delay: 1.1 } }} className="text-2xl font-semibold">Features packed</motion.h3>
+      <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+        {[
+          {title: 'Full-screen animated hero', desc: 'Layered gradients, cinematic type, interactive CTA'},
+          {title: 'Cinematic media', desc: 'Auto-optimised hero video + responsive images'},
+          {title: 'Surprise reveal', desc: 'Advanced mask + confetti + sweet message'}
+        ].map((f,i)=> (
+          <motion.div key={i} whileHover={{ scale: 1.02 }} className="bg-white/5 p-6 rounded-2xl border border-white/8">
+            <h4 className="font-semibold">{f.title}</h4>
+            <p className="text-sm opacity-80 mt-2">{f.desc}</p>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+
+  </main>
+
+  {/* Surprise modal */}
+  <AnimatePresence>
+    {showSurprise && (
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 flex items-center justify-center p-6">
+        <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowSurprise(false)} />
+
+        <motion.div initial={{ scale: 0.8, rotateX: 20 }} animate={{ scale: 1, rotateX: 0, transition: { duration: 0.9, ease: [0.2, 0.9, 0.2, 1] } }} exit={{ scale: 0.9, opacity: 0 }} className="relative z-10 max-w-3xl w-full rounded-3xl bg-gradient-to-b from-white/6 to-white/4 p-8 border border-white/10 shadow-2xl">
+
+          {/* surprise layered reveal */}
+          <motion.div initial={{ clipPath: 'inset(100% 0% 0% 0%)' }} animate={{ clipPath: 'inset(0% 0% 0% 0%)', transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] } }} className="pb-6">
+            <h2 className="text-3xl font-playfair">Happy Two Years 💫</h2>
+            <p className="mt-2 opacity-90">I built this for you — to hold the laughter, the late nights, and every little moment. Click below to unwrap the memory box.</p>
+          </motion.div>
+
+          <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1, transition: { delay: 0.9 } }} className="mt-6 flex gap-3 items-center">
+            <button onClick={() => {
+              // advanced followup: toggle an inner flip-card
+              const el = document.getElementById('gift-card')
+              if (el) el.classList.toggle('flipped')
+            }} className="px-6 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-yellow-400 font-semibold shadow">Open the Gift</button>
+
+            <button onClick={() => setShowSurprise(false)} className="px-4 py-2 rounded-xl border border-white/10">Close</button>
+          </motion.div>
+
+          <div id="gift-card" className="mt-6 perspective-1000">
+            <motion.div className={`relative w-full h-40 rounded-2xl bg-white/5 p-4 transition-transform duration-700 will-change-transform`} animate={{ rotateY: 0 }}>
+              <div className="absolute inset-0 flex items-center justify-center">
+                <motion.div initial={{ scale: 0.96, opacity: 0 }} animate={{ scale: 1, opacity: 1, transition: { delay: 1.4 } }} className="text-center">
+                  <h3 className="text-2xl font-semibold">You + Me</h3>
+                  <p className="mt-1 text-sm opacity-80">A tiny corner for our biggest story.</p>
+                </motion.div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* confetti layer */}
+          <Confetti recycle={false} numberOfPieces={280} gravity={0.18} />
+
+        </motion.div>
+      </motion.div>
+    )}
+  </AnimatePresence>
+
+  {/* small footer */}
+  <footer className="absolute bottom-6 left-0 right-0 text-center opacity-70 text-xs">Made with ♥ — World Development Studio</footer>
+
+  {/* Custom inline styles for fonts mapping (Tailwind will be used for main styles) */}
+  <style jsx>{`
+    .font-playfair { font-family: 'Playfair Display', serif; }
+    .font-inter { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+    .perspective-1000 { perspective: 1000px; }
+    #gift-card.flipped { transform: rotateY(180deg); }
+  `}</style>
+</div>
+
+) }
+
